@@ -1,16 +1,20 @@
-# Dockerfile in non-root path to test dockerfile_path field
+# ... existing code ...
 FROM node:18-alpine
+
 WORKDIR /usr/src/app
 
-# Copy package manifests and install (no dev deps)
-COPY package*.json ./
-RUN npm install --omit=dev
+# Copy manifests from the subdirectory
+COPY sample-apps/node-env-app/package*.json ./
 
-# Copy source (includes build.txt created by custom build command run before docker build)
-COPY . .
+# Optional: if you have native deps, install build tools first
+# RUN apk add --no-cache python3 make g++
 
-# App listens on PORT (defaults to 80); platform maps host_port:80
+# Robust install: use ci if lockfile exists, else production install
+RUN if [ -f package-lock.json ]; then npm ci --omit=dev; else npm install --production; fi
+
+# Copy app source from the subdirectory
+COPY sample-apps/node-env-app/. .
+
 EXPOSE 80
-
-# Default CMD (can be overridden by custom run_command in platform)
 CMD ["node", "server.js"]
+# ... existing code ...
