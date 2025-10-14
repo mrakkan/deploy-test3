@@ -1,0 +1,10 @@
+{
+  "name": "node-env-app",
+  "version": "1.0.0",
+  "description": "Minimal Node app to test Dockerfile path, custom build command, run command, and environment variables",
+  "private": true,
+  "scripts": {
+    "build": "node -e \"require('fs').writeFileSync('build.txt', 'built at ' + new Date().toISOString())\"",
+    "start": "node server.js"
+  }
+}
